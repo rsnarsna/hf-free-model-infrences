@@ -1,0 +1,13 @@
+# Core dependencies
+huggingface_hub>=0.19.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# Gradio client for Gradio-hosted models
+gradio-client>=0.10.0
+
+# Image processing (for computer vision tasks)
+Pillow>=10.0.0
+
+# Audio processing (for speech-to-text tasks)
+soundfile>=0.12.0

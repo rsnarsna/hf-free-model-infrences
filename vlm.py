@@ -1,0 +1,15 @@
+import os
+from huggingface_hub import InferenceClient
+import dotenv
+
+dotenv.load_dotenv()
+
+client = InferenceClient(
+    provider="replicate",
+    api_key=os.environ["HF_TOKEN"],
+)
+
+video = client.text_to_video(
+    "A young man walking on the street",
+    model="Wan-AI/Wan2.2-T2V-A14B",
+)

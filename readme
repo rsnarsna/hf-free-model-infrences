@@ -1,0 +1,545 @@
+# 🤗 AI Model Tasks Collection
+
+A comprehensive collection of Python scripts demonstrating various AI/ML tasks using Hugging Face models and APIs. This repository serves as both a learning resource and a practical toolkit for developers working with state-of-the-art AI models.
+
+## 📚 Table of Contents
+
+- [Overview](#overview)
+- [🚀 Quick Start](#quick-start)
+- [⚙️ Setup Guide](#setup-guide)
+- [📁 Task Categories](#task-categories)
+- [🔧 Usage Examples](#usage-examples)
+- [🌐 API Providers](#api-providers)
+- [📖 Detailed Documentation](#detailed-documentation)
+- [🛠️ Advanced Usage](#advanced-usage)
+- [❓ Troubleshooting](#troubleshooting)
+- [🤝 Contributing](#contributing)
+- [📄 License](#license)
+
+## Overview
+
+This collection demonstrates 25+ different AI/ML tasks including:
+- **Natural Language Processing**: Text classification, generation, translation, summarization
+- **Computer Vision**: Image classification, segmentation, object detection, text-to-image
+- **Audio Processing**: Speech-to-text conversion
+- **Video Generation**: Text-to-video synthesis
+- **Question Answering**: Context-based and table-based QA systems
+
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.8 or higher
+- Hugging Face account and API token
+- Basic Python knowledge
+
+### Installation
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd popular_tasks
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your Hugging Face API key
+```
+
+## ⚙️ Setup Guide
+
+### Step 1: Environment Setup
+
+#### Option A: Using Virtual Environment (Recommended)
+```bash
+# Create virtual environment
+python -m venv ai_tasks_env
+
+# Activate virtual environment
+# On Windows:
+ai_tasks_env\Scripts\activate
+# On macOS/Linux:
+source ai_tasks_env/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+#### Option B: Using Conda
+```bash
+# Create conda environment
+conda create -n ai_tasks python=3.9
+conda activate ai_tasks
+
+# Install dependencies
+pip install -r requirements.txt
+```
+
+### Step 2: Hugging Face API Key Setup
+
+1. **Get Hugging Face API Token**:
+   - Go to [Hugging Face](https://huggingface.co/settings/tokens)
+   - Create a new token with appropriate permissions
+   - Copy the token
+
+2. **Create Environment File**:
+   ```bash
+   # Create .env file
+   echo "HF_TOKEN=your_huggingface_token_here" > .env
+   ```
+
+3. **Verify Setup**:
+   ```bash
+   python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('Token loaded:', 'HF_TOKEN' in os.environ)"
+   ```
+
+### Step 3: Test Installation
+
+```bash
+# Test basic functionality
+python -c "
+from huggingface_hub import InferenceClient
+print('✅ Hugging Face Hub installed successfully')
+"
+```
+
+## 📁 Task Categories
+
+### 1. Text Processing & NLP
+
+#### Text Classification
+- **File**: `text_classification.py`
+- **Purpose**: Sentiment analysis and text categorization
+- **Model**: `tabularisai/multilingual-sentiment-analysis`
+- **Use Case**: Customer feedback analysis, content moderation
+
+#### Text Generation
+- **File**: `text_generation.py`
+- **Purpose**: Generate human-like text responses
+- **Model**: `HuggingFaceTB/SmolLM3-3B`
+- **Use Case**: Chatbots, content creation, story generation
+
+#### Text Summarization
+- **File**: `summarization.py`
+- **Purpose**: Create concise summaries of long text
+- **Model**: `facebook/bart-large-cnn`
+- **Use Case**: Document summarization, news digest
+
+#### Translation
+- **File**: `translation.py`
+- **Purpose**: Translate text between languages
+- **Model**: `google-t5/t5-small`
+- **Use Case**: Multilingual applications, content localization
+
+#### Fill Mask
+- **File**: `fill_mask.py`
+- **Purpose**: Predict missing words in text
+- **Model**: `google-bert/bert-base-uncased`
+- **Use Case**: Text completion, language modeling
+
+#### Named Entity Recognition
+- **File**: `token_clasification.py`
+- **Purpose**: Identify and classify named entities
+- **Model**: `dslim/bert-base-NER`
+- **Use Case**: Information extraction, data mining
+
+#### Zero-shot Classification
+- **File**: `zero_shot_classification.py`
+- **Purpose**: Classify text without training examples
+- **Model**: `facebook/bart-large-mnli`
+- **Use Case**: Quick categorization, exploratory analysis
+
+#### Feature Extraction
+- **File**: `feature_extraction.py`
+- **Purpose**: Generate text embeddings/vectors
+- **Model**: `intfloat/multilingual-e5-large`
+- **Use Case**: Semantic search, similarity matching
+
+### 2. Computer Vision
+
+#### Image Classification
+- **File**: `image_classification.py`
+- **Purpose**: Categorize images into predefined classes
+- **Model**: `Falconsai/nsfw_image_detection`
+- **Use Case**: Content moderation, image organization
+
+#### Image Segmentation
+- **File**: `image_segmentation.py`
+- **Purpose**: Divide images into meaningful regions
+- **Model**: `jonathandinu/face-parsing`
+- **Use Case**: Medical imaging, autonomous driving
+
+#### Object Detection
+- **File**: `object_detection.py`
+- **Purpose**: Locate and classify objects in images
+- **Model**: `facebook/detr-resnet-50`
+- **Use Case**: Security systems, retail analytics
+
+#### Text-to-Image Generation
+- **File**: `text_to_image.py`
+- **Purpose**: Create images from text descriptions
+- **Model**: `stabilityai/stable-diffusion-xl-base-1.0`
+- **Use Case**: Creative design, content generation
+
+### 3. Audio & Video
+
+#### Speech-to-Text
+- **File**: `stt.py`
+- **Purpose**: Convert audio to text
+- **Model**: `openai/whisper-large-v3`
+- **Use Case**: Transcription services, voice assistants
+
+#### Text-to-Video Generation
+- **File**: `text_to_video.py`
+- **Purpose**: Create videos from text descriptions
+- **Model**: `Wan-AI/Wan2.2-TI2V-5B`
+- **Use Case**: Video content creation, storytelling
+
+#### Vision-Language Model
+- **File**: `vlm.py`
+- **Purpose**: Generate videos using vision-language understanding
+- **Model**: `Wan-AI/Wan2.2-T2V-A14B`
+- **Use Case**: Advanced video generation, multimodal AI
+
+### 4. Question Answering & Chat
+
+#### Question Answering
+- **File**: `QA.py`
+- **Purpose**: Answer questions based on context
+- **Model**: `deepset/roberta-base-squad2`
+- **Use Case**: Customer support, educational tools
+
+#### Table Question Answering
+- **File**: `tableQA.py`
+- **Purpose**: Answer questions about tabular data
+- **Model**: `google/tapas-base-finetuned-wtq`
+- **Use Case**: Business intelligence, data analysis
+
+#### Chat Completion
+- **File**: `chat.py`
+- **Purpose**: Generate conversational responses
+- **Model**: `openai/gpt-oss-120b:groq`
+- **Use Case**: Chatbots, virtual assistants
+
+#### Structured Output Generation
+- **File**: `hf_model.py`
+- **Purpose**: Generate structured JSON responses
+- **Model**: `openai/gpt-oss-120b:fireworks-ai`
+- **Use Case**: API integrations, data extraction
+
+### 5. Utility & Configuration
+
+#### Gradio Client
+- **File**: `app.py`
+- **Purpose**: Interact with Gradio-hosted models
+- **Model**: `Rsnarsna/openai-gpt-oss-120b`
+- **Use Case**: Model testing, quick prototyping
+
+## 🔧 Usage Examples
+
+### Basic Usage Pattern
+
+Most scripts follow this pattern:
+
+```python
+import os
+from huggingface_hub import InferenceClient
+import dotenv
+
+# Load environment variables
+dotenv.load_dotenv()
+
+# Initialize client
+client = InferenceClient(
+    provider="hf-inference",
+    api_key=os.environ["HF_TOKEN"],
+)
+
+# Perform task
+result = client.task_name(
+    input_data,
+    model="model_name"
+)
+
+# Process results
+print(result)
+```
+
+### Running Individual Tasks
+
+```bash
+# Text classification
+python text_classification.py
+
+# Image classification (requires image file)
+python image_classification.py
+
+# Chat completion
+python chat.py
+```
+
+### Customizing Models
+
+```python
+# Change model for different results
+result = client.text_classification(
+    "Your text here",
+    model="different/model-name"  # Change this
+)
+```
+
+## 🌐 API Providers
+
+### Hugging Face Inference
+- **Provider**: `hf-inference`
+- **Use Case**: Most tasks, free tier available
+- **Rate Limits**: Varies by model and tier
+
+### Hugging Face Router
+- **Provider**: `router.huggingface.co`
+- **Use Case**: Chat completions, structured output
+- **Rate Limits**: Based on model and provider
+
+## 📖 Detailed Documentation
+
+### Environment Variables
+
+```bash
+# Required
+HF_TOKEN=your_huggingface_token_here
+```
+
+### Model Selection Guide
+
+#### Text Models
+- **Small & Fast**: `google-t5/t5-small`, `dslim/bert-base-NER`
+- **Balanced**: `facebook/bart-large-cnn`, `deepset/roberta-base-squad2`
+- **Large & Powerful**: `openai/gpt-oss-120b:groq`
+
+#### Vision Models
+- **Classification**: `Falconsai/nsfw_image_detection`
+- **Segmentation**: `jonathandinu/face-parsing`
+- **Generation**: `stabilityai/stable-diffusion-xl-base-1.0`
+
+#### Audio Models
+- **Speech Recognition**: `openai/whisper-large-v3`
+
+### Error Handling
+
+```python
+try:
+    result = client.task_name(input_data, model="model_name")
+except Exception as e:
+    print(f"Error: {e}")
+    # Handle specific error types
+    if "rate limit" in str(e).lower():
+        print("Rate limit exceeded. Please wait and try again.")
+    elif "model not found" in str(e).lower():
+        print("Model not available. Check model name.")
+```
+
+## 🛠️ Advanced Usage
+
+### Batch Processing
+
+```python
+# Process multiple inputs
+texts = ["Text 1", "Text 2", "Text 3"]
+results = []
+
+for text in texts:
+    result = client.text_classification(text, model="model_name")
+    results.append(result)
+
+print(f"Processed {len(results)} texts")
+```
+
+### Model Comparison
+
+```python
+# Compare different models
+models = ["model1", "model2", "model3"]
+input_text = "Sample text for comparison"
+
+for model in models:
+    try:
+        result = client.text_classification(input_text, model=model)
+        print(f"{model}: {result}")
+    except Exception as e:
+        print(f"{model}: Error - {e}")
+```
+
+### Custom Pipelines
+
+```python
+# Create custom processing pipeline
+def process_text_pipeline(text):
+    # Step 1: Extract features
+    features = client.feature_extraction(text, model="feature_model")
+    
+    # Step 2: Classify
+    classification = client.text_classification(text, model="classifier")
+    
+    # Step 3: Summarize if long
+    if len(text) > 100:
+        summary = client.summarization(text, model="summarizer")
+        return {
+            "features": features,
+            "classification": classification,
+            "summary": summary
+        }
+    
+    return {
+        "features": features,
+        "classification": classification
+    }
+```
+
+### API Rate Limiting
+
+```python
+import time
+from functools import wraps
+
+def rate_limit_delay(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        result = func(*args, **kwargs)
+        time.sleep(1)  # 1 second delay between calls
+        return result
+    return wrapper
+
+@rate_limit_delay
+def safe_api_call(client, task, input_data, model):
+    return getattr(client, task)(input_data, model=model)
+```
+
+## ❓ Troubleshooting
+
+### Common Issues
+
+#### 1. API Token Errors
+```bash
+Error: HF_TOKEN not found in environment
+```
+**Solution**: Ensure `.env` file exists and contains `HF_TOKEN=your_token`
+
+#### 2. Model Not Found
+```bash
+Error: Model 'model_name' not found
+```
+**Solution**: Check model name on [Hugging Face Hub](https://huggingface.co/models)
+
+#### 3. Rate Limiting
+```bash
+Error: Rate limit exceeded
+```
+**Solution**: Implement delays between API calls or upgrade your plan
+
+#### 4. Memory Issues
+```bash
+Error: CUDA out of memory
+```
+**Solution**: Use smaller models or run on CPU
+
+#### 5. File Not Found
+```bash
+Error: File 'cats.jpg' not found
+```
+**Solution**: Ensure input files exist in the correct directory
+
+### Debug Mode
+
+```python
+import logging
+
+# Enable debug logging
+logging.basicConfig(level=logging.DEBUG)
+
+# This will show detailed API requests and responses
+```
+
+### Performance Optimization
+
+```python
+# Use appropriate model sizes
+# Small models: Faster, less accurate
+# Large models: Slower, more accurate
+
+# Cache results for repeated calls
+from functools import lru_cache
+
+@lru_cache(maxsize=100)
+def cached_classification(text, model):
+    return client.text_classification(text, model=model)
+```
+
+## 🤝 Contributing
+
+### Adding New Tasks
+
+1. **Create new script** following naming convention: `task_name.py`
+2. **Follow code structure**:
+   ```python
+   import os
+   from huggingface_hub import InferenceClient
+   import dotenv
+   
+   dotenv.load_dotenv()
+   
+   client = InferenceClient(
+       provider="hf-inference",
+       api_key=os.environ["HF_TOKEN"],
+   )
+   
+   # Your task implementation here
+   ```
+3. **Add to requirements.txt** if new dependencies needed
+4. **Update this README** with task description
+5. **Test thoroughly** before submitting
+
+### Code Style
+
+- Use descriptive variable names
+- Add comments for complex logic
+- Follow PEP 8 guidelines
+- Include error handling
+- Add docstrings for functions
+
+### Testing
+
+```bash
+# Run basic tests
+python -m pytest tests/
+
+# Check code style
+flake8 *.py
+
+# Verify imports
+python -c "import all_modules"
+```
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🔗 Useful Links
+
+- [Hugging Face Hub](https://huggingface.co/)
+- [Inference API Documentation](https://huggingface.co/docs/inference-providers/providers/hf-inference)
+- [Model Hub](https://huggingface.co/models)
+- [API Rate Limits](https://huggingface.co/docs/api-inference/rate-limits)
+- [Community Forum](https://discuss.huggingface.co/)
+
+## 📞 Support
+
+- **Issues**: Create GitHub issue for bugs or feature requests
+- **Discussions**: Use GitHub Discussions for questions
+- **Documentation**: Check Hugging Face official docs
+- **Community**: Join Hugging Face Discord server
+
+---
+
+**Happy AI Development! 🚀**
+
+*This collection is maintained by the AI community. Feel free to contribute and improve it!*
